@@ -1,9 +1,5 @@
 # README
 ## Online Book Shopping System
-## Team Members:
-  1. Eric Jun - esjun@ncsu.edu
-  2. Kruthi Rajeshwar - krajesh@ncsu.edu
-  3. Manan Manojkumar Tiwari - mtiwari3@ncsu.edu
      
 # Hosted Site: Online Book Shopping System - http://152.7.176.65:8080/
 
