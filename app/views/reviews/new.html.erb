@@ -1,0 +1,17 @@
+<% content_for :title, "New review" %>
+
+<% if flash[:alert] %>
+  <p id="alert"><%= flash[:alert] %></p>
+<% end %>
+
+
+<h1>New review for book: <%= @book_name %></h1>
+<h2>ISBN: <%= @book_ISBN %></h2>
+<h2>Book ID: <%= @book_ID %></h2>
+<%= render "form", review: @review %>
+
+<br>
+
+<div>
+  <%= link_to "Back to reviews", reviews_path %>
+</div>

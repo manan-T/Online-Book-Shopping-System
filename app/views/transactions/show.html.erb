@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @transaction %>
+
+<div>
+
+
+
+  <%= link_to "Back to transactions", transactions_path %>
+
+
+  <% if @admin_flag %>
+  <%= button_to "Destroy this transaction", @transaction, method: :delete %>
+  <% end %>
+  
+</div>

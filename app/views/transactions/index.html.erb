@@ -1,0 +1,36 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Transactions" %>
+
+<% if !@admin_flag %>
+
+<h1>My Transactions</h1>
+
+<%= link_to "New transaction", new_transaction_path %>
+
+<% else %>
+
+<h1>All Transactions</h1>
+
+<% end %>
+
+<div id="transactions">
+  <% @transactions.each do |transaction| %>
+    <% if @current_user == transaction.user || @admin_flag %>
+    <p>
+      <strong>Book name: </strong><%= transaction.book.name %>
+    </p>
+    <%= render transaction %>
+
+
+      <p>
+        <%= link_to "Show this transaction", transaction %>
+      </p>
+      <br>
+      
+    <% end %>
+  <% end %>
+</div>
+
+
+

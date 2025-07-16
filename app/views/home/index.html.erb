@@ -1,0 +1,20 @@
+<p id=”notice”><%= notice %></p>
+<h1>Online Book Shopping System</h1>
+<p>Purchase books at the snap of your fingers!</p>
+
+<% if @current_user %>
+  Logged in as <%= @current_user.name %>.<br>
+  <%= link_to "Act on this user", @current_user %> <br>
+  <%= link_to "View all books", books_path %> <br>
+  <%= link_to "Review list", reviews_path %> <br>
+  <%= link_to "Make and View Transactions", transactions_path %> <br>
+  <%= link_to "Logout", logout_path %>
+
+
+  
+<% else %>
+  <%= link_to "Signup", signup_path %> or
+  <%= link_to "Login", login_path %>
+<% end %>
+
+<%# Note that current_user is a helper function which isn't set up to port instance variables between controller and view. Therefore, the HomeController calls current_user %>

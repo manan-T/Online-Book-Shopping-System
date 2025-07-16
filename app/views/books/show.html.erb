@@ -1,0 +1,21 @@
+<p style="color: green"><%= notice %></p>
+<p><strong> Book ID: </strong><%= @book.id %></p>
+<%= render @book %>
+
+<div>
+
+  <% if @admin_flag %>
+  <%= link_to "Edit this book", edit_book_path(@book) %> <br>
+  <% end %>
+
+  
+
+  <%= link_to "Write a review for this book", new_review_path(book_id: @book.id) %> <br>
+
+
+  <%= link_to "Back to books", books_path %> <br>
+
+  <% if @admin_flag %>
+  <%= button_to "Destroy this book", @book, method: :delete %>
+  <% end %>
+</div>

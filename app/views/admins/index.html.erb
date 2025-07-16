@@ -1,0 +1,15 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Admins" %>
+
+<h1>Administrator Page</h1>
+
+
+Logged in as administrator <%= @current_user.name %>.<br>
+
+<%= link_to 'View all users', users_path %><br>
+<%= link_to 'View all books', books_path %><br>
+<%= link_to "Review list", reviews_path %> <br>
+<%= link_to "View and destroy transactions", transactions_path %> <br>
+<%= link_to 'Edit admin', edit_admin_path(@admin) %><br>
+<%= link_to "Logout", logout_path %>

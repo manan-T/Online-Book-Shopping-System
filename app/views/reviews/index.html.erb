@@ -1,0 +1,44 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Reviews" %>
+
+<h1>Reviews</h1>
+
+
+<!-- Search Form -->
+<%= form_with url: reviews_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :username, "Search by Username" %>
+    <%= form.text_field :username, value: params[:username] %>
+  </div>
+  <div>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
+
+<!-- Search Form -->
+<%= form_with url: reviews_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :book_name, "Search by Book Name" %>
+    <%= form.text_field :book_name, value: params[:book_name] %>
+  </div>
+  <div>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
+
+
+
+<div id="reviews">
+  <% @reviews.each do |review| %>
+    <%= render review %>
+    <p>
+      <%= link_to "Actions on this review", review %>
+    </p>
+    <br>
+  <% end %>
+</div>
+
+
+
+

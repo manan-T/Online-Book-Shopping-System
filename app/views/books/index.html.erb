@@ -1,0 +1,46 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Books" %>
+
+<h1>Books</h1>
+
+
+<!-- Search Form -->
+<%= form_with url: books_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :author, "Search by Author" %>
+    <%= form.text_field :author, value: params[:author] %>
+  </div>
+  <div>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
+
+<!-- Search Form -->
+<%= form_with url: books_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :average_rating, "Get all books above a certain average rating" %>
+    <%= form.number_field :average_rating, value: params[:average_rating] %>
+  </div>
+  <div>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
+
+
+<div id="books">
+  <% @books.each do |book| %>
+    <p><strong> Book ID: </strong><%= book.id %></p>
+    <%= render book %>
+    <p>
+      <%= link_to "Book options", book %>
+    </p>
+    <br>
+  <% end %>
+</div>
+
+<% if @admin_flag %>
+  <%= link_to "New book", new_book_path %>
+<% end %>
+
+<%# Note that local:true makes the form reload the page every isngle time %>

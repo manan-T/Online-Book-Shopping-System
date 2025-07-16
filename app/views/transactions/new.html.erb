@@ -1,0 +1,59 @@
+<% content_for :title, "New transaction" %>
+
+
+<% if flash[:alert] %>
+  <p id="alert"><%= flash[:alert] %></p>
+<% end %>
+
+<% if flash[:notice] %>
+  <p id="notice"><%= flash[:notice] %></p>
+<% end %>
+
+
+<h1>New transaction</h1>
+
+
+<%= form_with(url: transactions_path) do |form| %>
+  <div id="transactions">
+    <div class="transaction-fields">
+      <%= form.fields_for "transactions[]", Transaction.new do |transaction_fields| %>
+        <div>
+          <%= transaction_fields.label :book_id %> <!-- Adjusted to use book_id for reference -->
+          <%= transaction_fields.collection_select :book_id, Book.all, :id, :name, prompt: 'Select a Book' %>
+        </div>
+        <div>
+          <%= transaction_fields.label :credit_card_number %>
+          <%= transaction_fields.text_field :credit_card_number, value: current_user.credit_card_number %>
+        </div>
+        <div>
+          <%= transaction_fields.label :address %>
+          <%= transaction_fields.text_field :address, value: current_user.address %>
+        </div>
+        <div>
+          <%= transaction_fields.label :phone_number %>
+          <%= transaction_fields.number_field :phone_number, value: current_user.phone_number %>
+        </div>
+        <div>
+          <%= transaction_fields.label :quantity %>
+          <%= transaction_fields.number_field :quantity %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <button type="button" id="add-transaction">Add Transaction</button>
+  <%= form.submit 'Submit Transactions' %>
+<% end %>
+
+
+<script>
+document.getElementById('add-transaction').onclick = function() {
+  var newFields = document.querySelector('.transaction-fields').cloneNode(true);
+  // Only reset the quantity field, and leave other fields pre-filled
+  newFields.querySelectorAll('input').forEach(function(input) {
+    if (input.name.includes('quantity')) {
+      input.value = ''; // Reset quantity field
+    }
+  });
+  document.getElementById('transactions').appendChild(newFields);
+};
+</script>
